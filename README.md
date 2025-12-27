@@ -6,13 +6,14 @@ You provide the port, and FounderBooster connects your live local service to a p
 ## Prerequisites
 
 - FounderBooster installed
-- `CLOUDFLARE_API_TOKEN` set in your environment
-- A domain on Cloudflare
-- Node.js 18+
+- A Cloudflare account + domain on Cloudflare
+- `CLOUDFLARE_API_TOKEN` exported
+- Python 3 installed (`python3` is typical on macOS/Linux)
 
 ## Run locally
 
 ```bash
+chmod +x scripts/run-local.sh
 ./scripts/run-local.sh
 ```
 
@@ -28,6 +29,8 @@ Confirm the local endpoints:
 fb bootstrap --domain yourdomain.com --env prod --site-port 3000
 ```
 
+Manual mode is used whenever you provide ports explicitly.
+
 ## Expected result
 
 - https://yourdomain.com -> http://localhost:3000
@@ -38,7 +41,8 @@ fb bootstrap --domain yourdomain.com --env prod --site-port 3000
 fb app down --purge port-first-demo/prod
 ```
 
-`--purge` removes local FB state only; Cloudflare DNS/tunnel are left unchanged.
+`--purge` removes local FB state only; Cloudflare DNS/tunnel remain unchanged.
+To remove Cloudflare resources, delete the tunnel and DNS records for the hostnames.
 
 ## What this is / is not
 
