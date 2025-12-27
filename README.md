@@ -8,7 +8,7 @@ You provide the port, and FounderBooster connects your live local service to a p
 - FounderBooster installed
 - A Cloudflare account + domain on Cloudflare
 - `CLOUDFLARE_API_TOKEN` exported
-- Python 3 installed (`python3` is typical on macOS/Linux)
+- Python 3 installed (already present on most macOS/Linux systems)
 
 ## Run locally
 
@@ -28,6 +28,8 @@ Confirm the local endpoints:
 ```bash
 fb bootstrap --domain yourdomain.com --env prod --site-port 3000
 ```
+
+FounderBooster will expose only the exact hostname you provide (no `api-*` or `www-*` hostnames unless explicitly requested).
 
 Manual mode is used whenever you provide ports explicitly.
 

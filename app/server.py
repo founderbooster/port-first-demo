@@ -1,6 +1,5 @@
 import json
 import os
-import signal
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 
@@ -36,7 +35,7 @@ class Handler(BaseHTTPRequestHandler):
             return
 
         if self.path == "/api/hello":
-            self._send_json(200, {"message": "hello from port-first demo"})
+            self._send_json(200, {"message": "hello from FounderBooster port-first demo"})
             return
 
         self._send_json(404, {"error": "not_found"})
@@ -49,14 +48,13 @@ def run():
     port = int(os.environ.get("PORT", "3000"))
     server = HTTPServer(("0.0.0.0", port), Handler)
 
-    def shutdown(signum, frame):
-        print("Shutting down")
-        server.shutdown()
-
-    signal.signal(signal.SIGINT, shutdown)
-
     print(f"Port-first demo running on http://localhost:{port}")
-    server.serve_forever()
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print("Shutting down")
+    finally:
+        server.server_close()
 
 
 if __name__ == "__main__":
